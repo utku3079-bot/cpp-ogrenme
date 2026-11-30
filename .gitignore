@@ -1,0 +1,14 @@
+# Derlenmiş dosyalar commit edilmez: kaynak koddan her zaman yeniden
+# üretilebilirler ve sadece bu bilgisayarda çalışırlar.
+
+# Nesne dosyaları
+*.o
+*.out
+
+# Bölüm klasörlerindeki UZANTISIZ dosyalar (main, main_debug, ...).
+# 1. satır: chNN içindeki her şeyi yok say
+# 2. satır: ama adında nokta olanları (main.cpp, notlar.md) geri al
+# 3. satır: alt klasörleri de geri al
+ch*/*
+!ch*/*.*
+!ch*/*/
