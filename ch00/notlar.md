@@ -54,5 +54,5 @@
 
 ## Tekrar edilecek
 - [ ] Bildirim ↔ tanım; derleyici hatası ↔ bağlayıcı hatası ayrımı
-- [ ] Derleyici uzantıları ve `-Wpedantic` (bölüm sonu 5. soru tekrar sorulacak)
+- [x] Derleyici uzantıları ve `-Wpedantic` (2026-11-30 tekrar soruldu, ipucusuz doğru)
 - [ ] Derleme çıktısını kontrol et; `g++ ... && ./main` kullan (eski `main` tuzağı)

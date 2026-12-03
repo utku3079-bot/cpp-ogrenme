@@ -8,3 +8,11 @@ Takıldığım, yavaş ya da garip bulduğum şeyler. (Ana programdaki soru deft
 - **Bağlayıcı hatasını "dosya bulunamadı" sandım (2 kez).** → Derleyici **bildirime** bakar ("bu isim var mı?"), bağlayıcı **tanım** arar ("gövdesi nerede?"). `undefined reference` = tanım yok, dosya değil.
 - **Derleyici uzantılarını ve `-Wpedantic`'i hatırlamadım.** → Uzantı: derleyiciye özel, standartta olmayan özellik; başka derleyicide hata verir. `-Wpedantic` (+ `-Werror`) bunları yakalar → kod taşınabilir kalır.
 - **Zaten `ch00` içindeyken `cd ch00` yazdım.** → Komut satırındaki yolu oku: `kullanici@bilgisayar:~/cpp-ogrenme/ch00$` = şu an `ch00`'dasın.
+  - ⚠️ **Tekrarlayan hata** (1. bölümde 2 kez daha: `~/ch01`'de kaldım; `~/cpp-ogrenme`'deyken `degiskenler.cpp`'yi derlemeye çalıştım → `No such file or directory`). Alışkanlık: komuttan önce `$` solundaki yola bak; VS Code'da klasöre sağ tık → "Open in Integrated Terminal".
+
+## 1. Bölüm – C++ Basics
+
+- **`std::cin` yanlış girdide çökmüyor, sessizce devam ediyor (garip buldum).** → `int`'e `abc` girince değişken 0 olur, `cin` hata durumuna (fail state) geçer ve sonraki bütün `>>` okumaları **beklemeden atlanır**. `10.7` girince `10` okunur, `.7` tamponda kalır; sonraki `>>` onu okumaya çalışıp başarısız olur. Python'da `int(input())` → `ValueError` ile çöker; C++'ta kontrol programcının işi (9. bölüm). İHA örneği: hedef irtifa sessizce 0 olur.
+- **Tamsayı bölmesi tuzağı.** → `double ort{}; ort = 7 / 2;` → **3** (3.5 değil). Sağ taraf önce hesaplanır; iki işlenen de `int` olduğu için bölme `int`'te yapılır, `.5` kesilir, sonra 3 → 3.0 olur. `-Wconversion` **uyarmaz** (int → double kayıpsız). Çözüm 6. bölümde. Ayrıca `1 / 2 * 10 = 0` ama `10 * 1 / 2 = 5`.
+- **Görev kodunu yanlış dosyaya yazdım (3 kez).** → `ch00/main.cpp`'ye (ch01 görevi), kontrol sorusunu `degiskenler.cpp`'ye, `mesafe` programını `girdi.cpp`'ye. Her görevde önce görevde adı geçen dosyayı aç; VS Code sekmesindeki dosya adına bak.
+- **"Önce `{}` sonra atama" alışkanlığı (2 kez: `mesafe.cpp`, `quiz.cpp`).** → Hata değil ama gereksiz: `int toplam{}; toplam = a + b;` yerine `int toplam{a + b};`. Değer belliyse tanımlarken ver.
