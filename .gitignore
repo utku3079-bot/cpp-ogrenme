@@ -5,10 +5,13 @@
 *.o
 *.out
 
-# Bölüm klasörlerindeki UZANTISIZ dosyalar (main, main_debug, ...).
-# 1. satır: chNN içindeki her şeyi yok say
+# Bölüm klasörlerindeki UZANTISIZ dosyalar (main, program, ...), alt klasörler dahil.
+# 1. satır: chNN içindeki (her derinlikte) her dosyayı yok say
 # 2. satır: ama adında nokta olanları (main.cpp, notlar.md) geri al
-# 3. satır: alt klasörleri de geri al
-ch*/*
-!ch*/*.*
-!ch*/*/
+# 3. satır: alt klasörleri de geri al (içlerine bakılabilsin)
+ch*/**/*
+!ch*/**/*.*
+!ch*/**/
+
+# Önişlemci çıktısı (g++ -E ... -o dosya.i)
+*.i

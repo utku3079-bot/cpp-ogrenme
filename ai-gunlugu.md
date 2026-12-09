@@ -32,3 +32,17 @@
 - **Ne açıklandı:** Tanımsız davranış ve ilgili terimler; anahtar kelimeler, isim kuralları, camelCase; boşluk/girinti ve ulaşılamaz kod; literal, operatör, yan etki, `<<` zincirinin nasıl çalıştığı; tamsayı bölmesi; program tasarlama yöntemi (sözde kod, adım adım derleme, elle hesaplanmış test).
 - **Kodu kim yazdı:** `ch01/mesafe.cpp` ve `ch01/quiz.cpp`'yi **ben yazdım** (sözde kod adımını atladım). Bölüm sonu 5 soru: 5/5.
 - **Claude'un yaptıkları:** Kodlarımı geçici klasöründe derleyip birkaç girdiyle test etti, inceleme tablosu verdi; `ch01/notlar.md`'yi yazdı. Benim dosyalarıma kod yazmadı.
+
+## 2026-12-05 → 12-08 – 2. bölüm, adım 1–8
+- **Ne sordum:** Fonksiyonlar, dönüş değeri, parametreler, kapsam; ileri bildirim deneyleri; çok dosyalı program; önişlemci çıktısı; "`mesafe.h`'ye `iostream` lazım mı?"; başlık korumasının tekrar anlatılması.
+- **Ne açıklandı:** Fonksiyon çağrısı, `return` ↔ yazdırma, `void`, parametre/argüman, değerle geçirme, yerel kapsam ve ömür, DRY; ileri bildirim, bildirim ↔ tanım, ODR (aynı dosya → derleme, farklı dosya → bağlayıcı); çok dosyalı derleme; ad alanları ve `using namespace std` riski; önişlemci (`-E` → 43.335 satır, satır işaretçileri, `extern`, `#define`, `#if 0`); başlık dosyaları, `<>` ↔ `""`, başlık koruması (adım adım tablo); başlıkta yalnızca bildirim, her dosya kendi kullandığını dahil eder.
+- **Kodu kim yazdı:** `ch02/irtifa.cpp`, `bildirim.cpp`, `cokdosya/main.cpp`, `mesafe.cpp`, `mesafe.h` ve bütün deneyleri (a–g, `#if 0`) **ben yazdım**.
+- **⚠️ Claude'un benim kodumda yaptığı değişiklik:** İsteğim üzerine `ch02/cokdosya/mesafe.h`'de bildirimdeki parametre adını `baslangic` → `kalkis` yaptı (tek kelime; mesafe.cpp ile tutarlılık için).
+- **Claude'un diğer yaptıkları:** Kodlarımı geçici klasörde derleyip test etti; `.gitignore`'u alt klasörleri ve `*.i` dosyalarını kapsayacak şekilde düzeltti; `2CLAUDE.md`'yi `~/CLAUDE.md`'ye taşıdı, `~/ILERLEME.md`'yi oluşturdu. Bir kez görevi dosyama bakmadan tekrar anlattı (zaten yapmıştım).
+
+## 2026-12-08 → 12-09 – 2. bölüm, adım 8–9 + bölüm sonu
+- **Ne sordum:** Program tasarımımın incelenmesi; `batarya.cpp`'deki hatalar; "parametre olarak nasıl yazarım, `batarya` yazınca kabul etmiyor"; quiz programına neden sayı giremediğim.
+- **Ne açıklandı:** Program tasarlama (hedef, gereksinimler, fonksiyon ağacı, `main` sırası, elle hesaplanmış test değeri); tasarımda tamsayı bölmesi tuzağı; `return` olmayan `double` fonksiyon (UB); parantezsiz fonksiyon adı = adres; değerlendirme sırasının belirsizliği; yerel değişken ↔ `return` ↔ parametre; `.cpp`'yi `#include` etmenin `multiple definition` hatasına yol açması; `g++` sadece derler, `./main` çalıştırır; Output sekmesinin salt okunur olması.
+- **Kodu kim yazdı:** Tasarım yorumlarını, `ch02/cokdosya/batarya.cpp`'yi ve `ch02/quiz/` içindeki `main.cpp`, `io.cpp`, `io.h` dosyalarını **ben yazdım**. Bölüm sonu 5 soru: 5/5. `writeAnswer`'ın iki sayı alıp toplaması benim bilinçli kararım (Claude tek parametre önermişti).
+- **Claude'un yaptıkları:** Kodlarımı geçici klasöründe derleyip 2500/10 ve 3/4 gibi girdilerle test etti; terminal geçmişime baktı; `ch02/notlar.md`'yi ve bu kaydı yazdı. Benim dosyalarıma kod yazmadı.
+- **Claude'un hataları:** Derleme komutunu verirken `./main` adımını yazmadı. Ben "çalışmıyor" deyince önce kodu yanlış teşhis etti.
