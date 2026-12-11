@@ -46,3 +46,30 @@
 - **Kodu kim yazdı:** Tasarım yorumlarını, `ch02/cokdosya/batarya.cpp`'yi ve `ch02/quiz/` içindeki `main.cpp`, `io.cpp`, `io.h` dosyalarını **ben yazdım**. Bölüm sonu 5 soru: 5/5. `writeAnswer`'ın iki sayı alıp toplaması benim bilinçli kararım (Claude tek parametre önermişti).
 - **Claude'un yaptıkları:** Kodlarımı geçici klasöründe derleyip 2500/10 ve 3/4 gibi girdilerle test etti; terminal geçmişime baktı; `ch02/notlar.md`'yi ve bu kaydı yazdı. Benim dosyalarıma kod yazmadı.
 - **Claude'un hataları:** Derleme komutunu verirken `./main` adımını yazmadı. Ben "çalışmıyor" deyince önce kodu yanlış teşhis etti.
+
+## 2026-12-09 → 12-10 – 3. bölüm, adım 1–3
+- **Ne sordum:** 3. bölüme başlamak; hata ayıklama alıştırması.
+- **Ne açıklandı:** Sözdizimi ↔ anlam hatası; 5 adımlı hata ayıklama süreci ve reproduce; taktikler (yorum satırına alma, akışı doğrulama, ara değer yazdırma); `std::cerr` tamponsuzdur, `cout` tamponludur; hata ayıklama satırlarını girintisiz yazma; `#ifdef` ile koşullu hata ayıklama, `-D` bayrağı, `g++ -E | grep` ile kanıt; logger fikri.
+- **⚠️ Claude'un yazdığı kod:** `ch03/hata_bul.cpp`'yi **Claude yazdı**. Kasıtlı iki hata içeren bir alıştırma dosyası (`kalkis - hedef` ve argümanların ters sırası). Bu bir çözüm kodu değil, hata ayıklama alıştırmasının girdisi.
+- **Kodu kim yazdı:** İki hatanın düzeltmesini, `std::cerr` satırlarını ve `#ifdef` bloklarını **ben yazdım**. Hataları koda bakarak buldum. `-E` deneyini kendim çalıştırdım.
+- **Claude'un yaptıkları:** Kodumu geçici klasörde derleyip test etti.
+
+## 2026-12-10 – 3. bölüm, adım 4–5 (debugger)
+- **Ne sordum:** F9'un mikrofonu kapatması (dizüstü bilgisayarın F tuşları); girdinin neden programa gitmediği.
+- **Ne açıklandı:** `-ggdb`'nin hata ayıklayıcı için anlamı; kesme noktası, F5/F10/F11/Shift+F11, VARIABLES/WATCH; Fn tuşu ve Fn Lock; DEBUG CONSOLE ↔ TERMINAL (girdi TERMINAL'e gider); virgüllü girdinin `cin`'i fail state'e sokması; çağrı yığını.
+- **Kendi gözlemlerim:** 40. satırda durunca `mesafe = 3.64e-319`, `sure = 4.94e-324` (çöp değer; tahminim 0'dı); fonksiyonun içinde `hiz` görünmüyor (kapsam); Call Stack'te 2 kat, `main`'e tıklayınca main'in değişkenleri görünüyor.
+- **⚠️ Claude'un yazdığı dosya:** `.vscode/launch.json`'ı **Claude yazdı** (gdb hata ayıklama ayarı: açık dosyayla aynı adlı derlenmiş programı çalıştırır).
+- **Kodu kim yazdı:** Bu adımda C++ kodu yazılmadı.
+
+## 2026-12-11 – 3. bölüm, adım 6–7 (sanitizer, assert)
+- **Ne sordum:** Kodumun istenen gibi olup olmadığı (`bol.cpp`); `-DNDEBUG`'lı derleme komutu; `assert` içinde `=` olan soruyu anlamadım (Claude soruyu sadeleştirdi).
+- **Ne açıklandı:** Sanitizer'lar (UBSan, ASan), ne yakalayıp ne yakalamadıkları (çöp değer yakalanmaz); sanitizer çıktısının okunması ve çağrı yığınıyla bağlantısı; tamsayıyı sıfıra bölmek UB'dir, `double` sıfıra bölmek `inf`/`nan` verir (IEEE 754), sanitizer bunu yakalamaz; `assert`, ön koşul, `&& "mesaj"` hilesi, `-DNDEBUG`, `assert` içinde yan etki olmamalı; statik analiz.
+- **Kodu kim yazdı:** `ch03/bol.cpp`'yi ve `batarya.cpp`'deki `assert` satırını **ben yazdım**. Sanitizer'lı/sanitizer'sız ve `-DNDEBUG` deneylerini kendim çalıştırdım.
+- **Claude'un yaptıkları:** Derleme komutunu `CLAUDE.md`'de güncelledi (`-fsanitize=address,undefined` + `&& ./main`). Scratchpad'de sanitizer'ın WSL'de çalıştığını test etti. Benim kod dosyalarıma bir şey yazmadı.
+
+## 2026-12-11 – 3. bölüm sonu
+- **Ne sordum:** Bölüm sonuna geçmek; hata ayıklayıcıda F10/F11'in çalışmaması (program girdi bekliyordu).
+- **Ne açıklandı:** 5 sorunun cevapları (F10↔F11, UB'nin "çalıştı" ile kanıtlanamayacağı, `#ifdef`↔`if`, `assert`↔kullanıcı girdisi, Call Stack'te bir kat aşağı inme); hata ayıklayıcıda adım adım doğrulama.
+- **⚠️ Claude'un yazdığı kod:** `ch03/alistirma.cpp`'yi **Claude yazdı** (kasıtlı iki hata içeren bölüm alıştırması). İlk sürümdeki hatayı derleyici `unused parameter` ile yakaladığı için Claude hatayı `saniye * 60` olarak değiştirdi.
+- **Kodu kim yazdı:** Hataların düzeltmesini ve `assert` satırını **ben yazdım**. Hata ayıklayıcıda değerleri kendim doğruladım (`sure` çöp değer → 150).
+- **Claude'un yaptıkları:** Scratchpad'de gdb ile sanitizer'lı programın hata ayıklayıcıda çalıştığını test etti; `ch03/notlar.md`'yi ve bu kaydı yazdı.

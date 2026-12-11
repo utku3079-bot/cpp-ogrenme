@@ -1,0 +1,29 @@
+{
+    // Claude yazdi (3. bolum, debugger kurulumu).
+    // Acik olan .cpp dosyasiyla AYNI ADLI derlenmis programi gdb ile calistirir.
+    // Ornek: hata_bul.cpp aciksa -> ayni klasordeki ./hata_bul
+    // ONCE kendin -ggdb ile derle, sonra F5.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C++: derlenmis programi hata ayikla (gdb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${fileDirname}/${fileBasenameNoExtension}",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "gdb guzel yazdirma",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}

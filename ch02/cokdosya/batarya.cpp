@@ -4,6 +4,7 @@
 // main: bu sirayi takip edecek: 1. getBatarya fonksiyonu calisir ve kullanicidan istenilen degeri alir, 2. getAkim() fonksiyonu ilgili degeri alir, 3. ucusSuresi() fonksiyonu hesaplari yapar ve sonucu ekrana yazar.
 
 #include <iostream>
+#include <cassert>
 
 double getBatarya()
 {
@@ -22,6 +23,7 @@ double getAkim()
 
 void ucusSuresi(double kullanilabilirBatarya, double kullanilanAkim)
 {
+    assert(kullanilanAkim > 0 && "Kullanilan akim 0'dan buyuk olmali");
     std::cout << kullanilabilirBatarya / 1000 / kullanilanAkim * 60 << '\n';
 }
 
