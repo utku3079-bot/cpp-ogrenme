@@ -73,3 +73,15 @@
 - **⚠️ Claude'un yazdığı kod:** `ch03/alistirma.cpp`'yi **Claude yazdı** (kasıtlı iki hata içeren bölüm alıştırması). İlk sürümdeki hatayı derleyici `unused parameter` ile yakaladığı için Claude hatayı `saniye * 60` olarak değiştirdi.
 - **Kodu kim yazdı:** Hataların düzeltmesini ve `assert` satırını **ben yazdım**. Hata ayıklayıcıda değerleri kendim doğruladım (`sure` çöp değer → 150).
 - **Claude'un yaptıkları:** Scratchpad'de gdb ile sanitizer'lı programın hata ayıklayıcıda çalıştığını test etti; `ch03/notlar.md`'yi ve bu kaydı yazdı.
+
+## 2026-12-13 → 12-14 – 4. bölüm, adım 1–7 + bölüm sonu soruları + alıştırma (devam ediyor)
+- **Ne sordum:** `#include`'ım neden çalışmıyor (asıl sorun `std:`); 16 bitte en fazla kaç girebilirim; alıştırmada değerlerin fonksiyonlar arasında geçmemesi ve `if` ile "yere ulaştı" durumu.
+- **Ne açıklandı:** Bit/bayt, temel türler, `sizeof`; işaretli aralıklar ve taşma (UB, UBSan yakalar); `unsigned` ve wrap-around (tanımlı, sanitizer yakalamaz), neden kaçınılır; `<cstdint>` sabit genişlikli türler, `int8_t`/`uint8_t` = char tuzağı, `size_t`; bilimsel gösterim, `float` ↔ `double`, `setprecision`, yuvarlama hatası, `==` ile karşılaştırmama; `bool`, `boolalpha`, `if`'e giriş; `char`/ASCII, `static_cast`; `{}` ile int → double daraltma hatası.
+- **Kodu kim yazdı:** `ch04/` içindeki `boyutlar.cpp`, `tasma.cpp`, `isaretsiz.cpp`, `ondalik.cpp`, `kontrol.cpp`, `donusum.cpp`, `alistirma.cpp` dosyalarını **ben yazdım**. Bölüm sonu 5 soru: 4,5/5.
+- **Claude'un yaptıkları:** Alıştırmada ipucu merdiveninin 3. basamağını kullandı: konuyla ilgisiz bir örnek verdi (`alan` / `alanYaz`, kare alanı), çözüm kodunu yazmadı. Kodlarımı scratchpad'de derledi. `float` `==` sorusunu ve 5. soruyu scratchpad'de test etti. 5. sorunun kodunun bizim komutla derlenmediğini (daraltma) fark etti ve kendi sorusunun hatası olarak belirtti.
+
+## 2026-12-15 – 4. bölüm alıştırmasının bitişi
+- **Ne sordum:** `ch04/alistirma.cpp`'nin incelenmesi.
+- **Ne açıklandı:** Çıktıda karışan değişkenler (anlam hatası), yanıltıcı isimlerin hataya yol açması.
+- **Kodu kim yazdı:** Bütün düzeltmeleri **ben yazdım**. Görevdeki 0–5 saniye çağrıları yerine zamanı kullanıcıdan almak benim kararım.
+- **Claude'un yaptıkları:** Kodu scratchpad'de derleyip test etti; `ch04/notlar.md`'yi ve bu kaydı yazdı. Kod dosyalarıma yazmadı.
