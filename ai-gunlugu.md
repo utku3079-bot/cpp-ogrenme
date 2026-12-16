@@ -85,3 +85,22 @@
 - **Ne açıklandı:** Çıktıda karışan değişkenler (anlam hatası), yanıltıcı isimlerin hataya yol açması.
 - **Kodu kim yazdı:** Bütün düzeltmeleri **ben yazdım**. Görevdeki 0–5 saniye çağrıları yerine zamanı kullanıcıdan almak benim kararım.
 - **Claude'un yaptıkları:** Kodu scratchpad'de derleyip test etti; `ch04/notlar.md`'yi ve bu kaydı yazdı. Kod dosyalarıma yazmadı.
+
+## 2026-12-15 – 5. bölüm, adım 1–2 (sabitler, std::string)
+- **Ne sordum:** "Numarayı hem parametre olarak al hem `cin` yap" ifadesini anlamadım (Claude'un ifadesi belirsizdi).
+- **Ne açıklandı:** `const` ↔ `constexpr`, sihirli sayılar, ikilik/onaltılık yazım; `std::string`, `length()` işaretsizdir, `getline`, girdi tamponunda kalan `'\n'` ve `std::ws`; `main` okur, fonksiyon parametreyle alır; `return` tek değer döndürür.
+- **Kodu kim yazdı:** `ch05/enerji.cpp` (hesap/yazdırma ayrımı ilk denemede, ipucusuz) ve `ch05/gorev.cpp`'yi **ben yazdım**. `constexpr` ve `getline` deneylerini kendim yaptım.
+- **Claude'un yaptıkları:** Kodları scratchpad'de derleyip test etti. `std::getline(std::cin >> std::ws, ad);` satırını deney için hazır verdi.
+
+## 2026-12-16 – 5. bölüm, adım 3 (string_view) + bölüm sonu soruları
+- **Ne sordum:** PSR (Mart başı) için hızlanmam gerekir mi; takvimin PSR'ye göre değiştirilmesi; çalıştırma komutlarının her görevde verilmesi.
+- **Ne açıklandı:** `std::string_view` (sahip olmayan bakış), kopyalama maliyeti, sarkma (dangling) ve ASan'ın `stack-use-after-scope` raporu; `string_view`'i dönüş türü yapmamak; `getline` için `std::string` gerekmesi; `std::to_string`.
+- **⚠️ Claude'un yazdığı kod:** `ch05/sarkan.cpp` deney kodunu **Claude verdi** (kasıtlı dangling örneği).
+- **Kodu kim yazdı:** `gorev.cpp`'deki `string_view` değişikliğini ve `getline` düzeltmesini **ben yazdım**. Deneyleri kendim çalıştırdım. 5 soru: 4/5 (sabit isimlendirme ve string + int yarım).
+- **Claude'un yaptıkları:** Onayımla `CLAUDE.md`'deki takvimi PSR'ye göre değiştirdi (16 Şubat'a, F/15/17 PSR sonrasına, karar 20 Şubat).
+
+## 2026-12-16 – 5. bölüm alıştırması
+- **Ne sordum:** Alıştırmanın istenen gibi olup olmadığı.
+- **Ne açıklandı:** Ondalıklı yüzdenin `int`'e okunması yüzünden tamponda kalan `.9`.
+- **Kodu kim yazdı:** `ch05/alistirma.cpp`'yi **yardımsız ben yazdım**; `int` → `double` düzeltmesini ipucuyla yaptım.
+- **Claude'un yaptıkları:** Scratchpad'de test etti, `ch05/notlar.md`'yi yazdı.
