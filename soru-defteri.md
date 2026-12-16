@@ -35,3 +35,9 @@ Takıldığım, yavaş ya da garip bulduğum şeyler. (Ana programdaki soru deft
 - **Değerler fonksiyonlar arasında geçmiyordu (2. bölümden sonra ikinci kez).** → Bir fonksiyonun içindeki değişken dışarıdan görünmez. Değer içeri **parametreyle** girer, dışarı **`return`** ile çıkar. Kalıp: hesaplayan fonksiyon `return` eder; yazdıran fonksiyon onu çağırır, sonucu bir değişkende saklar, `if` ile karar verip yazar. Çağrılan fonksiyon yukarıda tanımlı olmalı ya da ileri bildirimi olmalı.
 - **`std:cout` yazdım, sorunu `#include`'da sandım.** → Tek `:` ile `std` bir etiket (label) sayılır, `cout` bulunamaz: `'cout' was not declared` + `duplicate label 'std'`. Doğrusu `std::cout`. `#include` gerçekten çalışmasaydı mesaj `fatal error: ... No such file or directory` olurdu.
 - **`0.1f + 0.2f == 0.3f` true çıktı, "esit degil" demiştim (garip).** → `double`'da aynı karşılaştırma false. `float`'ta yuvarlama hataları tesadüfen birbirini götürüyor. Ondalıklı sayılarda `==` sonucunu koda bakarak bilemezsin, bu yüzden kullanılmaz; "yeterince yakın mı" diye bakılır (6. bölüm).
+
+## 5. Bölüm – Constants and Strings
+
+- **`int`'e `50.9` okununca pilotun adı `.9` oldu.** → `cin >>` `int` için 50'yi alır, `.9` tamponda kalır, sonraki `getline` onu ad sanır. Hata bir satırda, belirtisi başka bir satırda çıkar. Okunan değişkenin türü girilecek değere uymalı (`double`). 1. bölümdeki `10.7` deneyiyle aynı.
+- **`string_view` sarkması (dangling) doğru görünüyordu.** → Baktığı `std::string` bloğun sonunda yok oldu, program yine de `Ali Veli` yazdı (şans, UB). ASan `stack-use-after-scope` ile yakaladı. `string_view` parametre olarak kullanılır, fonksiyondan döndürülmez.
+- **Sihirli sayıya isim verirken formülü değiştirdim.** → `yuzde / 100 * 18.5 - 2.0` ile `yuzde / 100 * (18.5 - 2.0)` aynı değil (%50'de 7.25 ↔ 8.25); ikincisinde güvenlik payı da yüzdeyle küçülür. Sadece sayının yerine ismi koy.
