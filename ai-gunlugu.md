@@ -104,3 +104,15 @@
 - **Ne açıklandı:** Ondalıklı yüzdenin `int`'e okunması yüzünden tamponda kalan `.9`.
 - **Kodu kim yazdı:** `ch05/alistirma.cpp`'yi **yardımsız ben yazdım**; `int` → `double` düzeltmesini ipucuyla yaptım.
 - **Claude'un yaptıkları:** Scratchpad'de test etti, `ch05/notlar.md`'yi yazdı.
+
+## 2026-12-16 → 12-17 – 6. bölüm, adım 1–2 (operatörler)
+- **Ne sordum:** `kalkis.cpp` neden derlenmiyor; "tek `return`" ile ne kastedildiği (Claude'un ifadesi belirsizdi).
+- **Ne açıklandı:** `+=`, `++x` ↔ `x++`, `std::pow`, negatif sayılarda `%` farkı (Python ↔ C++); karşılaştırma, `&&`/`||`/`!`, kısa devre, `0 < x < 100` tuzağı, `std::abs` ile ondalıklı karşılaştırma, `?:`; `bool` fonksiyonda her yolun `return` etmesi.
+- **Kodu kim yazdı:** `ch06/operatorler.cpp` ve `ch06/kalkis.cpp`'yi **ben yazdım**. `yonDuzelt` üç denemede, ipuçlarıyla düzeldi.
+- **Claude'un yaptıkları:** Kodları scratchpad'de test etti; ilgisiz örnek (`yetiskin`) verdi.
+
+## 2026-12-19 – 6. bölüm sonu
+- **Ne sordum:** Alıştırmanın incelenmesi.
+- **Ne açıklandı:** 5 sorunun cevapları (`%` işareti, `x++`/`++x`, kısa devre, `0 < x < 100`, `std::abs`); alıştırmada derece ↔ tur sayısı, eşik ↔ ölçülen değer.
+- **Kodu kim yazdı:** `ch06/alistirma.cpp`'yi **ben yazdım**, iki hatayı ipucuyla düzelttim. 5 soru: 4,5/5.
+- **Claude'un yaptıkları:** Kodu scratchpad'de test etti; `ch06/notlar.md`'yi ve bu kaydı yazdı.
