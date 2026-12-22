@@ -116,3 +116,15 @@
 - **Ne açıklandı:** 5 sorunun cevapları (`%` işareti, `x++`/`++x`, kısa devre, `0 < x < 100`, `std::abs`); alıştırmada derece ↔ tur sayısı, eşik ↔ ölçülen değer.
 - **Kodu kim yazdı:** `ch06/alistirma.cpp`'yi **ben yazdım**, iki hatayı ipucuyla düzelttim. 5 soru: 4,5/5.
 - **Claude'un yaptıkları:** Kodu scratchpad'de test etti; `ch06/notlar.md`'yi ve bu kaydı yazdı.
+
+## 2026-12-21 – O bölümü, adım 1–2 (bit işlemleri)
+- **Ne sordum:** Maske tam olarak ne; `main`'de `mod` yerine ne yazılacağı; onaltılık yazımı bilmediğim; piksel kodundaki terslik.
+- **Ne açıklandı:** `&`, `|`, `^`, `~`, maske (şablon benzetmesi), bit okuma/açma/kapatma/çevirme, `std::bitset`; kaydırma, "kaydır + maskele" ve Verilog'daki `x[7:4]` karşılığı; onaltılık rakam = 4 bit (8-4-2-1).
+- **Kodu kim yazdı:** `chO/modbit.cpp` ve `chO/piksel.cpp`'yi (RGB565 ayırma) **ben yazdım**. Kaydırma sayılarını kendim buldum, maskeleri ipucuyla düzelttim.
+- **Claude'un yaptıkları:** İlgisiz örnek (`ustDortBit`) verdi; onayımla `CLAUDE.md` takvimini FPGA yol haritasına göre güncelledi.
+
+## 2026-12-22 – O bölümü, adım 3 ve bölüm sonu
+- **Ne sordum:** `x ^= (1u << n)` neden çalışıyor; kontrol sorusunda neden yanlış bulduğum; `durum.cpp` neden çalışmıyor. Verilog'daki `{a, b}`'yi denediğimi söyledim.
+- **Ne açıklandı:** `1u << n` ile istenen bitin maskesi; her operatörün maskedeki 0 ve 1'e ne yaptığı (tablo); ikiye tümleyen, işaret biti, bit işlemlerinin `unsigned` ile yapılması; Verilog `{a, b}` (yan yana ekleme) ↔ C++ `a | b` (üst üste koyma).
+- **Kodu kim yazdı:** `chO/bitn.cpp` ve `chO/durum.cpp`'yi **ben yazdım**. Hataları ipuçlarıyla düzelttim. 5 soru: 4,5/5.
+- **Claude'un yaptıkları:** Kodları scratchpad'de test etti. `durum.cpp` için "ilgisiz örnek" olarak `A | B` maskesi ve `return (x & ikisi) == ikisi;` satırını verdi; bu, çözüme çok yakın bir ipucuydu (ipucu merdiveninin 3. basamağı). Maskeleri `|` ile birleştirmeyi önceden öğretmediğini kabul etti. `chO/notlar.md`'yi ve bu kaydı yazdı.

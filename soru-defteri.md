@@ -41,3 +41,9 @@ Takıldığım, yavaş ya da garip bulduğum şeyler. (Ana programdaki soru deft
 - **`int`'e `50.9` okununca pilotun adı `.9` oldu.** → `cin >>` `int` için 50'yi alır, `.9` tamponda kalır, sonraki `getline` onu ad sanır. Hata bir satırda, belirtisi başka bir satırda çıkar. Okunan değişkenin türü girilecek değere uymalı (`double`). 1. bölümdeki `10.7` deneyiyle aynı.
 - **`string_view` sarkması (dangling) doğru görünüyordu.** → Baktığı `std::string` bloğun sonunda yok oldu, program yine de `Ali Veli` yazdı (şans, UB). ASan `stack-use-after-scope` ile yakaladı. `string_view` parametre olarak kullanılır, fonksiyondan döndürülmez.
 - **Sihirli sayıya isim verirken formülü değiştirdim.** → `yuzde / 100 * 18.5 - 2.0` ile `yuzde / 100 * (18.5 - 2.0)` aynı değil (%50'de 7.25 ↔ 8.25); ikincisinde güvenlik payı da yüzdeyle küçülür. Sadece sayının yerine ismi koy.
+
+## 6. Bölüm – Operators
+
+- **`-90 % 360` C++'ta −90 kalıyor (Python'da 270).** → C++'ta kalan soldaki sayının işaretini alır. `-1` ile çarpmak yönü ters çevirir (−90 → 90, doğu ↔ batı), `+ 180` sadece −90'da tesadüfen tutar. Doğrusu: önce `aci % 360`, sonuç negatifse **ona** `+ 360` (−45 → 315, −450 → 270, −360 → 0).
+- **`0 < x < 100` C++'ta her zaman doğru.** → Önce `0 < x` hesaplanır (`true` = 1 ya da `false` = 0), sonra `1 < 100` ya da `0 < 100` → hep doğru. Python'daki zincirleme karşılaştırma C++'ta yok: `x > 0 && x < 100`. `-Wall` uyarır.
+- **`bool` fonksiyonda `false` yolu eksikti.** → `if (...) return true;` yazıp bıraktım; koşul tutmayınca fonksiyon değer döndürmeden biter → UB, `control reaches end of non-void function`. Python'da `None` dönerdi ve `if None` yanlış sayılırdı. Her yol `return` etmeli; en kısası koşulu doğrudan döndürmek: `return yas >= 18;`.
