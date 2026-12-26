@@ -140,3 +140,13 @@
 - **Ne açıklandı:** Global değişkenler, statik ömür, `static` yerel, namespace, linkage, `inline constexpr`; sınır değerin dahil olması (`<` ↔ `<=`); fonksiyonu `if` içinde yazmanın onu yeniden çalıştırması.
 - **Kodu kim yazdı:** `ch07/log.cpp` (yardımsız), `ch07/ucus/sabitler.h`, `main.cpp` ve `alistirma.cpp`'yi **ben yazdım**, hataları ipucuyla düzelttim. 5 soru: 5/5.
 - **Claude'un yaptıkları:** Kodları scratchpad'de test etti; `ch07/notlar.md`'yi ve bu kaydı yazdı. `sabitler.h` için verdiği anlatım örneği görevdeki dosyaya çok benziyordu (`maxIrtifa` satırı aynı). Alıştırmada bir beklenen değeri yanlış verdi (40 için en düşük 60 dedi, doğrusu 40).
+
+## 2026-12-26 – 8. bölüm, adım 1–2 (switch, döngüler)
+- **Ne sordum:** Kendi ArUco okuyucum (hedef: Mart'a kadar PGM eşikleme) için hangi bölümler gerekli; "ara sonuç" ne demek.
+- **Ne açıklandı:** Gereken bölümler (8, 9, 10, 12, 13, 16, 28) ve üç aşama; `switch`, fallthrough; `while`, `do-while`, `for`, `break`/`continue`; PGM P2 biçimi, `>` ile dosyaya yazma; ara sonuç ve bit genişliği (7 × 255 = 1785 → 11 bit).
+- **Kodu kim yazdı:** `ch08/mod.cpp` ve `ch08/desen.cpp`'yi (test resmi üreteci) **ben yazdım**, hataları ipucuyla düzelttim.
+- **Claude'un yaptıkları:** Kodları scratchpad'de test etti. Projenin aşamalarını Claude önerdi, proje hedefi benim.
+
+## 2026-12-26 – Depoyu herkese açma hazırlığı
+- **Ne sordum:** Depoyu herkese açmak; özel bilgi varsa silinmesi.
+- **Claude'un yaptıkları:** Dosyaları ve Git geçmişini taradı; `soru-defteri.md`, bu günlük ve `.gitignore`'u temizlik için düzenledi; geçmişi temizleyen komutları yazıp bir kopyada denedi. Komutları **ben çalıştırdım**. C++ kodu yazılmadı.

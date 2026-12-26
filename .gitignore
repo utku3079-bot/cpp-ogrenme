@@ -15,3 +15,6 @@ ch*/**/*
 
 # Önişlemci çıktısı (g++ -E ... -o dosya.i)
 *.i
+
+# Claude Code calisma dosyasi: sadece bu bilgisayarda kalir
+/CLAUDE.md
