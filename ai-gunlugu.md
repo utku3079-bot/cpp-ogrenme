@@ -149,4 +149,4 @@
 
 ## 2026-12-26 – Depoyu herkese açma hazırlığı
 - **Ne sordum:** Depoyu herkese açmak; özel bilgi varsa silinmesi.
-- **Claude'un yaptıkları:** Dosyaları ve Git geçmişini taradı; `soru-defteri.md`, bu günlük ve `.gitignore`'u temizlik için düzenledi; geçmişi temizleyen komutları yazıp bir kopyada denedi. Komutları **ben çalıştırdım**. C++ kodu yazılmadı.
+- **Claude'un yaptıkları:** Dosyaları ve Git geçmişini taradı; `soru-defteri.md`, bu günlük ve `.gitignore`'u temizlik için düzenledi; geçmişi temizleyen komutları yazıp bir kopyada denedi. Komutları **ben çalıştırdım**. İsteğim üzerine `README.md`'yi yazdı. C++ kodu yazılmadı.
