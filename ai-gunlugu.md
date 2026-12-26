@@ -128,3 +128,15 @@
 - **Ne açıklandı:** `1u << n` ile istenen bitin maskesi; her operatörün maskedeki 0 ve 1'e ne yaptığı (tablo); ikiye tümleyen, işaret biti, bit işlemlerinin `unsigned` ile yapılması; Verilog `{a, b}` (yan yana ekleme) ↔ C++ `a | b` (üst üste koyma).
 - **Kodu kim yazdı:** `chO/bitn.cpp` ve `chO/durum.cpp`'yi **ben yazdım**. Hataları ipuçlarıyla düzelttim. 5 soru: 4,5/5.
 - **Claude'un yaptıkları:** Kodları scratchpad'de test etti. `durum.cpp` için "ilgisiz örnek" olarak `A | B` maskesi ve `return (x & ikisi) == ikisi;` satırını verdi; bu, çözüme çok yakın bir ipucuydu (ipucu merdiveninin 3. basamağı). Maskeleri `|` ile birleştirmeyi önceden öğretmediğini kabul etti. `chO/notlar.md`'yi ve bu kaydı yazdı.
+
+## 2026-12-23 – 7. bölüm, adım 1 (blok, kapsam, ömür)
+- **Ne sordum:** —
+- **Ne açıklandı:** Blok, kapsam (scope), otomatik ömür (automatic duration), gölgeleme (shadowing); Python'da `if` bloğunun yeni kapsam açmaması ↔ C++'ta her `{ }`'in açması. Kontrol sorusu (A/B/C/D) doğru cevaplandı.
+- **Kodu kim yazdı:** `ch07/kapsam.cpp`'yi **ben yazdım**. İlk hâlde görevin "bloğun dışında tek `cout`" kısmını atladım, ipucuyla düzelttim.
+- **Claude'un yaptıkları:** Kodu scratchpad'de test etti; soru defterine O bölümü kayıtlarını onayımla ekledi (22 Aralık).
+
+## 2026-12-24 → 12-26 – 7. bölüm, adım 2–3 ve bölüm sonu
+- **Ne sordum:** `ucus` görevinde tablonun hatalı olduğunu söyledim (sabiti yanlış hatırlamışım); alıştırmada en düşük değerin nasıl karşılaştırılacağı.
+- **Ne açıklandı:** Global değişkenler, statik ömür, `static` yerel, namespace, linkage, `inline constexpr`; sınır değerin dahil olması (`<` ↔ `<=`); fonksiyonu `if` içinde yazmanın onu yeniden çalıştırması.
+- **Kodu kim yazdı:** `ch07/log.cpp` (yardımsız), `ch07/ucus/sabitler.h`, `main.cpp` ve `alistirma.cpp`'yi **ben yazdım**, hataları ipucuyla düzelttim. 5 soru: 5/5.
+- **Claude'un yaptıkları:** Kodları scratchpad'de test etti; `ch07/notlar.md`'yi ve bu kaydı yazdı. `sabitler.h` için verdiği anlatım örneği görevdeki dosyaya çok benziyordu (`maxIrtifa` satırı aynı). Alıştırmada bir beklenen değeri yanlış verdi (40 için en düşük 60 dedi, doğrusu 40).
