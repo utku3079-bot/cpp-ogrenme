@@ -150,3 +150,9 @@
 ## 2026-12-26 – Depoyu herkese açma hazırlığı
 - **Ne sordum:** Depoyu herkese açmak; özel bilgi varsa silinmesi.
 - **Claude'un yaptıkları:** Dosyaları ve Git geçmişini taradı; `soru-defteri.md`, bu günlük ve `.gitignore`'u temizlik için düzenledi; geçmişi temizleyen komutları yazıp bir kopyada denedi. Komutları **ben çalıştırdım**. İsteğim üzerine `README.md`'yi yazdı. C++ kodu yazılmadı.
+
+## 2026-12-27 – 8. bölüm, sabit eşikleme (`esik.cpp`, ayrı gizli depoda)
+- **Ne sordum:** Kodumun kontrolü (üç kez).
+- **Ne açıklandı:** `std::cin`'in akışta kaldığı yeri hatırlaması; `x`'in sayaç, pikselin veri olması; "control reaches end of non-void function" ↔ Verilog'da `else` eksikliğinden latch; mesajların `std::cout`'a yazılınca resmi bozması.
+- **Kodu kim yazdı:** `esik.cpp`'yi **ben yazdım**. İlk hâl pikselleri okumuyor, test resminin formülünü yeniden hesaplıyordu; ipuçlarıyla düzelttim.
+- **Claude'un yaptıkları:** Kodu scratchpad'de test etti (farklı bir 3x2 resim, sınır değeri, yanlış tür). "İlgisiz örnek" olarak döngüde sayı okuyup toplayan bir kod verdi (ipucu merdiveninin 3. basamağı); çözüme yakın bir ipucuydu.
