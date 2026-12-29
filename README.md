@@ -20,7 +20,7 @@ Yaptığım hataları ve nasıl düzelttiğimi de notlarda bıraktım.
 | [ch06](ch06) | Operatörler | bitti |
 | [chO](chO) | Bit işlemleri, maskeler | bitti |
 | [ch07](ch07) | Kapsam, ömür, linkage, namespace | bitti |
-| [ch08](ch08) | Kontrol akışı: `switch`, döngüler | sürüyor |
+| [ch08](ch08) | Kontrol akışı: `switch`, döngüler, rastgele sayılar | bitti |
 
 Biten her bölümün klasöründe bir `notlar.md` var.
 

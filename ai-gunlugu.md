@@ -156,3 +156,9 @@
 - **Ne açıklandı:** `std::cin`'in akışta kaldığı yeri hatırlaması; `x`'in sayaç, pikselin veri olması; "control reaches end of non-void function" ↔ Verilog'da `else` eksikliğinden latch; mesajların `std::cout`'a yazılınca resmi bozması.
 - **Kodu kim yazdı:** `esik.cpp`'yi **ben yazdım**. İlk hâl pikselleri okumuyor, test resminin formülünü yeniden hesaplıyordu; ipuçlarıyla düzelttim.
 - **Claude'un yaptıkları:** Kodu scratchpad'de test etti (farklı bir 3x2 resim, sınır değeri, yanlış tür). "İlgisiz örnek" olarak döngüde sayı okuyup toplayan bir kod verdi (ipucu merdiveninin 3. basamağı); çözüme yakın bir ipucuydu.
+
+## 2026-12-27 → 12-29 – 8. bölüm, adım 3 ve bölüm sonu
+- **Ne sordum:** `std::cin` yazdığım hâlde neden terminale sayı girmediğim; resimlerin nereden okunacağı; toplam ile ortalamanın farkı.
+- **Ne açıklandı:** Standart girdi ve yönlendirme; `std::exit`; `std::mt19937`, seed, `static` üreteç; `return`'ün yalnızca kendi fonksiyonunu bitirmesi; `std::cin`'in hata durumu (9. bölümden).
+- **Kodu kim yazdı:** `ch08/noise.cpp`, `ch08/practise.cpp` ve `ch08/stats.cpp`'yi **ben yazdım**, hataları ipucuyla düzelttim. 5 soru: ilk denemede 3/5.
+- **Claude'un yaptıkları:** Kodları scratchpad'de test etti; `ch08/notlar.md`'yi ve bu kaydı yazdı. `stats.cpp` görevini ilk anlatışında resmin nereden geldiğini yazmadı; "mesajları sil" derken `std::cin` satırlarının kalacağını belirtmedi. İlk test tablosu 128 sınırını denemiyordu, sonradan eklendi.
