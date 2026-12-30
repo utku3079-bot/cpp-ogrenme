@@ -21,6 +21,7 @@ Yaptığım hataları ve nasıl düzelttiğimi de notlarda bıraktım.
 | [chO](chO) | Bit işlemleri, maskeler | bitti |
 | [ch07](ch07) | Kapsam, ömür, linkage, namespace | bitti |
 | [ch08](ch08) | Kontrol akışı: `switch`, döngüler, rastgele sayılar | bitti |
+| [ch10](ch10) | Tip dönüşümleri: integral promotion | sürüyor |
 
 Biten her bölümün klasöründe bir `notlar.md` var.
 

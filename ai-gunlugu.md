@@ -162,3 +162,9 @@
 - **Ne açıklandı:** Standart girdi ve yönlendirme; `std::exit`; `std::mt19937`, seed, `static` üreteç; `return`'ün yalnızca kendi fonksiyonunu bitirmesi; `std::cin`'in hata durumu (9. bölümden).
 - **Kodu kim yazdı:** `ch08/noise.cpp`, `ch08/practise.cpp` ve `ch08/stats.cpp`'yi **ben yazdım**, hataları ipucuyla düzelttim. 5 soru: ilk denemede 3/5.
 - **Claude'un yaptıkları:** Kodları scratchpad'de test etti; `ch08/notlar.md`'yi ve bu kaydı yazdı. `stats.cpp` görevini ilk anlatışında resmin nereden geldiğini yazmadı; "mesajları sil" derken `std::cin` satırlarının kalacağını belirtmedi. İlk test tablosu 128 sınırını denemiyordu, sonradan eklendi.
+
+## 2026-12-30 – Küçük tiplerin büyümesi (10. bölüm)
+- **Ne sordum:** `amount`'un ne olduğu ve fonksiyonun neden tek piksel aldığı.
+- **Ne açıklandı:** Integral promotion, narrowing, wrap ↔ saturation; Verilog'da 8 ve 9 bitlik toplam farkı.
+- **Kodu kim yazdı:** `ch10/brighten.cpp`'yi **ben yazdım**, hataları ipucuyla düzelttim. `addWrap` ilk denemede doğruydu.
+- **Claude'un yaptıkları:** Kodu scratchpad'de test etti; `ch10/notlar.md`'yi ve bu kaydı yazdı. Görevde `amount`'u açık anlatmamıştı.
